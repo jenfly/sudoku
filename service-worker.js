@@ -1,4 +1,4 @@
-const CACHE_NAME = "sudoku-cache-v9";
+const CACHE_NAME = "sudoku-cache-v10";
 
 const APP_SHELL = [
   "./",
@@ -33,7 +33,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE_NAME)
+            .filter((key) => key.startsWith("sudoku-cache-") && key !== CACHE_NAME)
             .map((key) => caches.delete(key))
         )
       )
